@@ -1,0 +1,66 @@
+# 领袖情报与坐城助手（Leader Intel & Settler Advisor）
+
+《文明 6》UI 模组：随时查看**已相遇**领袖的特征与能力；选中开拓者后悬停地块，直接看到该格的坐城评估。
+
+支持 原版 / 迭起兴衰（XP1）/ 风云变幻（XP2）。
+
+## 功能
+
+### 1. 领袖情报面板
+- 入口：顶部按钮条（科技树 / 市政树那一排）里的**书本图标**
+- 顶部一排领袖头像，点击切换；自己排第一，已相遇的排前面
+- 内容：**文明能力 / 领袖能力 / 独特单位 / 独特建筑·区域·改良 / 议程**
+- 未相遇的文明只显示 **?** 头像，不泄露任何信息；在地图上遇到后自动变为可查看
+- 能力文本来自游戏自身数据库（与百科"特征与能力"一致），动态数值照原样显示
+
+### 2. 开拓者坐城评估
+选中开拓者，鼠标悬停任意地块时，原生地块提示末尾会追加：
+
+| 内容 | 说明 |
+| --- | --- |
+| 建城判定 | 可以建城 / 水域 / 不可通行 / 他国领土 / 已有城市 |
+| 建城后市中心 | 含保底的 2 粮食、1 生产力，并列出金币、科技、文化、信仰 |
+| 水源 | 淡水（住房 +5）/ 海岸（+3）/ 无（+2） |
+| 地块资源 | 名称 + 类型（战略 / 奢侈 / 加成） |
+| 地貌 | 森林、雨林、泛滥平原、绿洲、自然奇观等 |
+| 领土 | 无主 / 我国领土 / 某国领土 |
+| 3 格内资源 | 只统计已可见资源，战略 → 奢侈 → 加成排序 |
+| 离最近城市 | 最近城市距离（判断最小间距用） |
+
+## 安装
+
+1. 下载本仓库（Code → Download ZIP，或 `git clone`）
+2. 把 `LeaderIntel` 文件夹整个复制到：
+   `…\Documents\My Games\Sid Meier's Civilization VI\Mods\`
+3. 启动游戏 → 附加内容 → 模组 → 勾选「**领袖情报与坐城助手**」 → 下一步
+
+目录结构应为 `Mods\LeaderIntel\LeaderIntel.modinfo`。
+
+## 兼容性
+
+- 使用独立面板实现，**不修改** `DiplomacyRibbon`，因此与 Extended Diplomacy Ribbon 等加强领袖悬挂条的模组不冲突
+- 替换 `PlotToolTip` 上下文（LoadOrder 300），并**并入**了 Sukritact's Simple UI Adjustments 的多河流名称显示，不会让该功能回退
+- 仅 UI 层改动，`AffectsSavedGames=0`，可随时启用 / 关闭
+
+## 已知限制
+
+- 隐藏议程（游戏随机分配的议程）不显示，与百科一致
+- 面板在打开时刷新相遇状态；若在面板打开期间遇到新文明，重开面板即可
+
+## 目录结构
+
+```
+LeaderIntel/
+├─ LeaderIntel.modinfo
+├─ Text/LeaderIntel_Text.xml                 # zh_Hans + en_US 文本
+└─ UI/
+   ├─ LeaderIntelPanel.xml / .lua            # 领袖情报弹窗
+   ├─ LeaderIntelLaunchButton.xml / .lua     # 顶部入口按钮
+   ├─ PlotTooltip_Settler.lua                # 原版 / XP1 的地块提示包装
+   ├─ PlotTooltip_Settler_Expansion2.lua     # XP2 的地块提示包装
+   └─ PlotTooltip_LeaderIntel_Common.lua     # 坐城评估逻辑
+```
+
+## License
+
+MIT，见 [LICENSE](LICENSE)。
