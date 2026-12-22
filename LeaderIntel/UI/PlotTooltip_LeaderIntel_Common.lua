@@ -422,4 +422,7 @@ function LeaderIntel_HookPlotTooltip()
 		local details = LeaderIntel_BASE_GetDetails(data);
 		return LeaderIntel_AppendSettleInfo(details, data);
 	end
+
+	-- 重开一局 / 重载视图后再确认一次挂接（已挂接时函数内部会直接返回）
+	Events.LoadGameViewStateDone.Add(LeaderIntel_HookPlotTooltip);
 end
