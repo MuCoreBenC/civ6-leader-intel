@@ -405,24 +405,36 @@ local function PositionTip()
 	Controls.SettleTipAnim:SetOffsetVal(offsetX, offsetY);
 end
 
+local m_lastReason = nil;
+local function TipLog(sMsg)
+	if m_lastReason ~= sMsg then
+		m_lastReason = sMsg;
+		print("[LeaderIntel] " .. sMsg);
+	end
+end
+
 local function UpdateTip()
 	if Game.GetLocalPlayer() == -1 or UI.IsGameCoreBusy() then
+		TipLog("HIDE coreBusy/localPlayer=" .. tostring(Game.GetLocalPlayer()));
 		HideTip();
 		return;
 	end
 
 	if not (IsSettlerSelected() or IsSettlerLensOn()) then
+		TipLog("HIDE notSettler sel=" .. tostring(IsSettlerSelected()) .. " lens=" .. tostring(IsSettlerLensOn()));
 		HideTip();
 		return;
 	end
 
 	if not UIManager:GetMouseOverWorld() then
+		TipLog("HIDE mouseNotOverWorld");
 		HideTip();
 		return;
 	end
 
 	local iPlotId = UI.GetCursorPlotID();
 	if iPlotId == nil or iPlotId < 0 then
+		TipLog("HIDE badPlotId=" .. tostring(iPlotId));
 		HideTip();
 		return;
 	end
@@ -434,13 +446,20 @@ local function UpdateTip()
 
 	local pPlot = Map.GetPlotByIndex(iPlotId);
 	if pPlot == nil then
+		TipLog("HIDE plotNil");
 		HideTip();
 		return;
 	end
 
 	local iLocalPlayer = Game.GetLocalPlayer();
-	local sText = BuildSettleText(pPlot, iLocalPlayer);
+	local bOK, sText = pcall(BuildSettleText, pPlot, iLocalPlayer);
+	if not bOK then
+		TipLog("HIDE BuildTextError: " .. tostring(sText));
+		HideTip();
+		return;
+	end
 	if sText == nil or sText == "" then
+		TipLog("HIDE emptyText");
 		HideTip();
 		return;
 	end
@@ -458,6 +477,7 @@ local function UpdateTip()
 	Controls.SettleTipAnim:Play();
 
 	PositionTip();
+	TipLog("SHOW plot=" .. tostring(iPlotId) .. " w=" .. tostring(w) .. " h=" .. tostring(h));
 end
 
 -- ===========================================================================
@@ -465,6 +485,10 @@ end
 -- ===========================================================================
 local function OnInputHandler(pInputStruct)
 	if pInputStruct:GetMessageType() == MouseEvents.MouseMove then
+		local iP = UI.GetCursorPlotID();
+		if iP ~= m_lastPlotId then
+			TipLog("MouseMove input, plot=" .. tostring(iP));
+		end
 		UpdateTip();
 	end
 	return false;	-- 不拦截输入
@@ -495,12 +519,26 @@ function OnInit(isReload)
 
 	ContextPtr:SetInputHandler(OnInputHandler, true);
 
+	local bUpdOK = pcall(function()
+		return ContextPtr.SetUpdateHandler ~= nil;
+	end);
+	if bUpdOK then
+		pcall(function()
+			ContextPtr:SetUpdateHandler(function()
+				UpdateTip();
+			end);
+		end);
+		print("[LeaderIntel] SetUpdateHandler registered");
+	end
+
 	Events.SystemUpdateUI.Add(OnSystemUpdateUI);
 	Events.UnitSelectionChanged.Add(OnAnythingChanged);
 	Events.UnitMoveComplete.Add(OnAnythingChanged);
 	Events.LocalPlayerTurnBegin.Add(OnAnythingChanged);
 	Events.LensLayerOn.Add(OnAnythingChanged);
 	Events.LensLayerOff.Add(OnAnythingChanged);
+
+	print("[LeaderIntel] SettlerTip OnInit OK, controls=" .. tostring(Controls.SettleTipText ~= nil));
 end
 
 function OnShutdown()
