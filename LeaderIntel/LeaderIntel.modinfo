@@ -1,15 +1,26 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Mod id="6f4b2c1a-9d3e-4a77-8b21-5c0e7d9a4f13" version="3">
   <Properties>
     <Name>LOC_LEADERINTEL_NAME</Name>
     <Description>LOC_LEADERINTEL_DESCRIPTION</Description>
     <Teaser>LOC_LEADERINTEL_TEASER</Teaser>
     <Authors>LeaderIntel</Authors>
-    <Stability>Final</Stability>
     <EnabledByDefault>1</EnabledByDefault>
     <AffectsSavedGames>0</AffectsSavedGames>
     <CompatibleVersions>2.0</CompatibleVersions>
   </Properties>
+
+  <ActionCriteria>
+    <Criteria id="Vanilla">
+      <RuleSetInUse>RULESET_STANDARD</RuleSetInUse>
+    </Criteria>
+    <Criteria id="Expansion1">
+      <GameCoreInUse>Expansion1</GameCoreInUse>
+    </Criteria>
+    <Criteria id="Expansion2">
+      <GameCoreInUse>Expansion2</GameCoreInUse>
+    </Criteria>
+  </ActionCriteria>
 
   <FrontEndActions>
     <UpdateText id="LeaderIntel_Text_FrontEnd">
@@ -32,7 +43,6 @@
       </Properties>
       <File>UI/LeaderIntelPanel.xml</File>
       <File>UI/LeaderIntelLaunchButton.xml</File>
-      <File>UI/LeaderIntelSettlerTip.xml</File>
     </AddUserInterfaces>
 
     <ImportFiles id="LeaderIntel_ImportFiles">
@@ -43,9 +53,34 @@
       <File>UI/LeaderIntelPanel.xml</File>
       <File>UI/LeaderIntelLaunchButton.lua</File>
       <File>UI/LeaderIntelLaunchButton.xml</File>
-      <File>UI/LeaderIntelSettlerTip.lua</File>
-      <File>UI/LeaderIntelSettlerTip.xml</File>
+      <File>UI/PlotTooltip_Settler.lua</File>
+      <File>UI/PlotTooltip_Settler_Expansion2.lua</File>
+      <File>UI/PlotTooltip_LeaderIntel_Common.lua</File>
     </ImportFiles>
+
+    <ReplaceUIScript id="LeaderIntel_PlotTooltip_XP2" criteria="Expansion2">
+      <Properties>
+        <LoadOrder>300</LoadOrder>
+        <LuaContext>PlotToolTip</LuaContext>
+        <LuaReplace>UI/PlotTooltip_Settler_Expansion2.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+
+    <ReplaceUIScript id="LeaderIntel_PlotTooltip_XP1" criteria="Expansion1">
+      <Properties>
+        <LoadOrder>300</LoadOrder>
+        <LuaContext>PlotToolTip</LuaContext>
+        <LuaReplace>UI/PlotTooltip_Settler.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
+
+    <ReplaceUIScript id="LeaderIntel_PlotTooltip_Vanilla" criteria="Vanilla">
+      <Properties>
+        <LoadOrder>300</LoadOrder>
+        <LuaContext>PlotToolTip</LuaContext>
+        <LuaReplace>UI/PlotTooltip_Settler.lua</LuaReplace>
+      </Properties>
+    </ReplaceUIScript>
   </InGameActions>
 
   <Files>
@@ -54,7 +89,8 @@
     <File>UI/LeaderIntelPanel.xml</File>
     <File>UI/LeaderIntelLaunchButton.lua</File>
     <File>UI/LeaderIntelLaunchButton.xml</File>
-    <File>UI/LeaderIntelSettlerTip.lua</File>
-    <File>UI/LeaderIntelSettlerTip.xml</File>
+    <File>UI/PlotTooltip_Settler.lua</File>
+    <File>UI/PlotTooltip_Settler_Expansion2.lua</File>
+    <File>UI/PlotTooltip_LeaderIntel_Common.lua</File>
   </Files>
 </Mod>
