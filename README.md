@@ -31,12 +31,26 @@
 
 ## 安装
 
-1. 下载本仓库（Code → Download ZIP，或 `git clone`）
-2. 把 `LeaderIntel` 文件夹整个复制到：
-   `…\Documents\My Games\Sid Meier's Civilization VI\Mods\`
-3. 启动游戏 → 附加内容 → 模组 → 勾选「**领袖情报与坐城助手**」 → 下一步
+### 方式 A：DLC 方式（推荐，重启 / 重新开始都不会丢）
+1. 下载本仓库（Code → Download ZIP，或 `git clone`）或 Releases 里的压缩包
+2. 把 `LeaderIntel` 文件夹整个复制到**游戏安装目录**的 `DLC\` 下：
+   `…\Sid Meier's Civilization VI\DLC\LeaderIntel\`
+3. 直接启动游戏即可，不需要在附加内容里勾选
 
-目录结构应为 `Mods\LeaderIntel\LeaderIntel.modinfo`。
+> 原理：项目里带了 `<EnabledByDefault>1</EnabledByDefault>`，游戏会把它当成和官方 DLC 同级的常驻内容，
+> 不参与「模组列表」的选择流程，因此不会出现"重新开始一局后模组不再加载"的问题。
+> 卸载：删掉 `DLC\LeaderIntel` 文件夹即可。
+
+### 方式 B：普通模组方式
+1. 把 `LeaderIntel` 文件夹复制到：
+   `…\Documents\My Games\Sid Meier's Civilization VI\Mods\`
+2. 启动游戏 → 附加内容 → 模组 → 勾选「**领袖情报与坐城助手**」 → 下一步
+
+> 注意：Civ6 的「重新开始」会用游戏自己保存的模组记录重新组建加载列表，
+> 本地模组如果在这期间被改过文件（比如更新版本），有可能被剔除掉，表现为整个模组消失。
+> 遇到时**重启游戏**即可恢复；想彻底避免就用方式 A。
+
+目录结构应为 `…\LeaderIntel\LeaderIntel.modinfo`。
 
 ## 兼容性
 

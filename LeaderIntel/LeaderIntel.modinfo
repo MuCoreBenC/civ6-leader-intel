@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="6f4b2c1a-9d3e-4a77-8b21-5c0e7d9a4f13" version="5">
+<Mod id="6f4b2c1a-9d3e-4a77-8b21-5c0e7d9a4f13" version="1">
   <Properties>
     <Name>LOC_LEADERINTEL_NAME</Name>
     <Description>LOC_LEADERINTEL_DESCRIPTION</Description>
     <Teaser>LOC_LEADERINTEL_TEASER</Teaser>
     <Authors>LeaderIntel</Authors>
     <Stability>Final</Stability>
+    <EnabledByDefault>1</EnabledByDefault>
     <AffectsSavedGames>0</AffectsSavedGames>
     <CompatibleVersions>2.0</CompatibleVersions>
   </Properties>
