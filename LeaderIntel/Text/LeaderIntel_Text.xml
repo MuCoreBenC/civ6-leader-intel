@@ -185,6 +185,13 @@
       <Text>Resources (this tile + 6 neighbors): {1_List}</Text>
     </Replace>
 
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_NEARBY_WIDE" Language="zh_Hans">
+      <Text>3 格内资源：{1_List}</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_NEARBY_WIDE" Language="en_US">
+      <Text>Resources within 3 tiles: {1_List}</Text>
+    </Replace>
+
     <Replace Tag="LOC_LEADERINTEL_SETTLE_NEAREST_CITY" Language="zh_Hans">
       <Text>离最近城市：{1_Distance} 格</Text>
     </Replace>

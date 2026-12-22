@@ -381,6 +381,12 @@ function LeaderIntel_AppendSettleInfo(details, data)
 		table.insert(details, Locale.Lookup("LOC_LEADERINTEL_SETTLE_AREA_YIELDS", sArea));
 	end
 
+	-- 3 格内资源（补充信息）
+	local sNearbyWide = GetNearbyResourceString(pPlot, 3, iLocalPlayer);
+	if sNearbyWide ~= nil then
+		table.insert(details, Locale.Lookup("LOC_LEADERINTEL_SETTLE_NEARBY_WIDE", sNearbyWide));
+	end
+
 	-- 离最近城市的距离（城市之间需要保持最小间距）
 	local iNearest = GetNearestCityDistance(pPlot);
 	if iNearest ~= -1 then
@@ -396,6 +402,18 @@ end
 function LeaderIntel_HookPlotTooltip()
 	if LeaderIntel_BASE_GetDetails ~= nil then
 		return;	-- 已经挂接过（热重载保护）
+	end
+
+	-- 加宽地块提示，避免中文长句被折到下一行
+	if Controls ~= nil then
+		pcall(function()
+			if Controls.PlotDetails ~= nil then
+				Controls.PlotDetails:SetWrapWidth(460);
+			end
+			if Controls.PlotName ~= nil then
+				Controls.PlotName:SetWrapWidth(460);
+			end
+		end);
 	end
 
 	LeaderIntel_BASE_GetDetails = GetDetails;
