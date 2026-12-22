@@ -484,10 +484,6 @@ local function OnAnythingChanged()
 	UpdateTip();
 end
 
-local function OnLoadScreenContent()
-	HideTip();
-end
-
 -- ===========================================================================
 --	Init
 -- ===========================================================================
@@ -505,7 +501,6 @@ function OnInit(isReload)
 	Events.LocalPlayerTurnBegin.Add(OnAnythingChanged);
 	Events.LensLayerOn.Add(OnAnythingChanged);
 	Events.LensLayerOff.Add(OnAnythingChanged);
-	Events.LoadScreenContent.Add(OnLoadScreenContent);
 end
 
 function OnShutdown()
@@ -515,7 +510,6 @@ function OnShutdown()
 	Events.LocalPlayerTurnBegin.Remove(OnAnythingChanged);
 	Events.LensLayerOn.Remove(OnAnythingChanged);
 	Events.LensLayerOff.Remove(OnAnythingChanged);
-	Events.LoadScreenContent.Remove(OnLoadScreenContent);
 end
 
 -- ===========================================================================

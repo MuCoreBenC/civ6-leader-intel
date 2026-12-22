@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context>
+	<!-- 坐城评估悬浮卡：独立绘制，不替换任何游戏原生 UI 上下文 -->
+	<AlphaAnim ID="SettleTipAnim" Anchor="L,B" Speed="4" Pause="12345" Cycle="Once" Hidden="1">
+		<Grid ID="SettleTipBG" Style="TTGrid" Anchor="L,B" Size="200,100" />
+		<Label ID="SettleTipText" Anchor="L,B" Offset="10,9" Style="TTText" WrapWidth="340" />
+	</AlphaAnim>
+</Context>

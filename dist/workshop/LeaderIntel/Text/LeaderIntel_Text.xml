@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- ===== Mod info ===== -->
+    <Replace Tag="LOC_LEADERINTEL_NAME" Language="zh_Hans">
+      <Text>领袖情报与坐城助手</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_DESCRIPTION" Language="zh_Hans">
+      <Text>随时查看所有领袖的文明能力、领袖能力、独特单位与独特建筑以及议程；选中开拓者后悬停地块即可看到该格的建城评估：地格产出、市中心产出、水源住房、地块资源、地貌、领土归属与 3 格内资源。</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_TEASER" Language="zh_Hans">
+      <Text>看清对手特性，坐城前先看地块。</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_NAME" Language="en_US">
+      <Text>Leader Intel and Settler Advisor</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_DESCRIPTION" Language="en_US">
+      <Text>Inspect every leader's civilization ability, leader ability, unique units, unique infrastructure and agendas at any time. With a Settler selected, hovering a plot shows settlement evaluation: tile and city-center yields, fresh water housing, resource, feature, territory and nearby resources.</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_TEASER" Language="en_US">
+      <Text>Know your rivals' traits; settle with full information.</Text>
+    </Replace>
+
+    <!-- ===== Panel ===== -->
+    <Replace Tag="LOC_LEADERINTEL_TITLE" Language="zh_Hans">
+      <Text>领袖情报</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_TITLE" Language="en_US">
+      <Text>Leader Intel</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_BUTTON_TOOLTIP" Language="zh_Hans">
+      <Text>领袖情报[NEWLINE]查看各文明的特征与能力</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_BUTTON_TOOLTIP" Language="en_US">
+      <Text>Leader Intel[NEWLINE]View each civilization's traits and abilities</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SECTION_CIV_ABILITY" Language="zh_Hans">
+      <Text>文明能力</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SECTION_CIV_ABILITY" Language="en_US">
+      <Text>Civilization Ability</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SECTION_LEADER_ABILITY" Language="zh_Hans">
+      <Text>领袖能力</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SECTION_LEADER_ABILITY" Language="en_US">
+      <Text>Leader Ability</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SECTION_UNIQUE_UNIT" Language="zh_Hans">
+      <Text>独特单位</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SECTION_UNIQUE_UNIT" Language="en_US">
+      <Text>Unique Units</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SECTION_UNIQUE_INFRA" Language="zh_Hans">
+      <Text>独特建筑 / 区域 / 改良</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SECTION_UNIQUE_INFRA" Language="en_US">
+      <Text>Unique Buildings, Districts and Improvements</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SECTION_AGENDA" Language="zh_Hans">
+      <Text>议程</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SECTION_AGENDA" Language="en_US">
+      <Text>Agendas</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_NO_ABILITY" Language="zh_Hans">
+      <Text>无</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_NO_ABILITY" Language="en_US">
+      <Text>None</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_UNMET_LEADER" Language="zh_Hans">
+      <Text>未知领袖</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_UNMET_LEADER" Language="en_US">
+      <Text>Unknown Leader</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_UNMET_CIV" Language="zh_Hans">
+      <Text>未相遇的文明</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_UNMET_CIV" Language="en_US">
+      <Text>Unmet Civilization</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_UNMET_BODY" Language="zh_Hans">
+      <Text>还没有与该文明相遇。在地图上遇到他们之后，这里才会显示其特征与能力。</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_UNMET_BODY" Language="en_US">
+      <Text>You have not met this civilization yet. Their traits and abilities will appear here once you encounter them on the map.</Text>
+    </Replace>
+
+    <!-- ===== Settler plot tooltip ===== -->
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_TITLE" Language="zh_Hans">
+      <Text>坐城评估</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_TITLE" Language="en_US">
+      <Text>Settlement Evaluation</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_CENTER" Language="zh_Hans">
+      <Text>建城后市中心：{1_Yields}</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_CENTER" Language="en_US">
+      <Text>City Center after settling: {1_Yields}</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_WATER_FRESH" Language="zh_Hans">
+      <Text>水源：淡水（住房 +5）</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_WATER_FRESH" Language="en_US">
+      <Text>Water: Fresh (+5 Housing)</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_WATER_COAST" Language="zh_Hans">
+      <Text>水源：海岸（住房 +3）</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_WATER_COAST" Language="en_US">
+      <Text>Water: Coastal (+3 Housing)</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_WATER_NONE" Language="zh_Hans">
+      <Text>水源：无（住房 +2）</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_WATER_NONE" Language="en_US">
+      <Text>Water: None (+2 Housing)</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_RESOURCE" Language="zh_Hans">
+      <Text>地块资源：{1_Resource}（{2_Class}）</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_RESOURCE" Language="en_US">
+      <Text>Resource: {1_Resource} ({2_Class})</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_NO_RESOURCE" Language="zh_Hans">
+      <Text>地块资源：无</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_NO_RESOURCE" Language="en_US">
+      <Text>Resource: None</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_FEATURE" Language="zh_Hans">
+      <Text>地貌：{1_Feature}</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_FEATURE" Language="en_US">
+      <Text>Feature: {1_Feature}</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_TERRITORY_NONE" Language="zh_Hans">
+      <Text>领土：无主地块</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_TERRITORY_NONE" Language="en_US">
+      <Text>Territory: Unclaimed</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_TERRITORY_MINE" Language="zh_Hans">
+      <Text>领土：我国领土</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_TERRITORY_MINE" Language="en_US">
+      <Text>Territory: Your territory</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_TERRITORY_OTHER" Language="zh_Hans">
+      <Text>领土：{1_Civ}</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_TERRITORY_OTHER" Language="en_US">
+      <Text>Territory: {1_Civ}</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_NEARBY" Language="zh_Hans">
+      <Text>本格与周围 6 格资源：{1_List}</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_NEARBY" Language="en_US">
+      <Text>Resources (this tile + 6 neighbors): {1_List}</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_NEARBY_WIDE" Language="zh_Hans">
+      <Text>3 格内资源：{1_List}</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_NEARBY_WIDE" Language="en_US">
+      <Text>Resources within 3 tiles: {1_List}</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_NEAREST_CITY" Language="zh_Hans">
+      <Text>离最近城市：{1_Distance} 格</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_NEAREST_CITY" Language="en_US">
+      <Text>Nearest city: {1_Distance} tiles</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_AREA_YIELDS" Language="zh_Hans">
+      <Text>本格与周围 6 格产出合计：{1_Yields}</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_AREA_YIELDS" Language="en_US">
+      <Text>Total yields (this tile + 6 neighbors): {1_Yields}</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_VERDICT_OK" Language="zh_Hans">
+      <Text>可以在此建城</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_VERDICT_OK" Language="en_US">
+      <Text>Valid city site</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_VERDICT_WATER" Language="zh_Hans">
+      <Text>无法建城：水域</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_VERDICT_WATER" Language="en_US">
+      <Text>Cannot settle: water plot</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_VERDICT_FOREIGN" Language="zh_Hans">
+      <Text>无法建城：他国领土</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_VERDICT_FOREIGN" Language="en_US">
+      <Text>Cannot settle: foreign territory</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_VERDICT_IMPASSABLE" Language="zh_Hans">
+      <Text>无法建城：不可通行</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_VERDICT_IMPASSABLE" Language="en_US">
+      <Text>Cannot settle: impassable</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_VERDICT_CITY" Language="zh_Hans">
+      <Text>此处已有城市</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_VERDICT_CITY" Language="en_US">
+      <Text>Already a city here</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_RES_CLASS_BONUS" Language="zh_Hans">
+      <Text>加成资源</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_RES_CLASS_BONUS" Language="en_US">
+      <Text>Bonus</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_RES_CLASS_LUXURY" Language="zh_Hans">
+      <Text>奢侈资源</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_RES_CLASS_LUXURY" Language="en_US">
+      <Text>Luxury</Text>
+    </Replace>
+
+    <Replace Tag="LOC_LEADERINTEL_RES_CLASS_STRATEGIC" Language="zh_Hans">
+      <Text>战略资源</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_RES_CLASS_STRATEGIC" Language="en_US">
+      <Text>Strategic</Text>
+    </Replace>
+  </LocalizedText>
+</GameData>
