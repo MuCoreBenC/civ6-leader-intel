@@ -35,10 +35,8 @@ function AttachLaunchButton()
 		LuaEvents.LeaderIntel_Toggle();
 	end);
 
-	local iU, iV, sSheet = IconManager:FindIconAtlas("ICON_CIVILOPEDIA_LEADERS", 38);
-	if sSheet == nil then
-		iU, iV, sSheet = IconManager:FindIconAtlas("ICON_CIVILOPEDIA_LEADERS", 32);
-	end
+	-- 按钮图标：使用游戏原本的问号头像图标
+	local iU, iV, sSheet = IconManager:FindIconAtlas("ICON_LEADER_DEFAULT", 32);
 	if sSheet ~= nil and m_LaunchInstance.LaunchItemIcon ~= nil then
 		m_LaunchInstance.LaunchItemIcon:SetTexture(iU, iV, sSheet);
 	end

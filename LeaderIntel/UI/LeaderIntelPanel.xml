@@ -29,7 +29,6 @@
 			<Image ID="SelectRing" Hidden="1" Texture="Controls_CircleBacking68" Size="68,68" Anchor="C,C" Color="255,205,90,255" />
 			<Image Texture="Controls_CircleBacking68" Size="68,68" Anchor="C,C" />
 			<Image ID="Portrait" Anchor="C,C" Size="55,55" Texture="Leaders55" />
-			<Label ID="UnknownMark" Hidden="1" Anchor="C,C" Style="FontFlair24" Color="208,212,217,255" String="?" />
 		</Button>
 	</Instance>
 

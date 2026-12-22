@@ -401,15 +401,12 @@ local function PopulateLeaders()
 				if not kInstance.Portrait:TrySetIcon("ICON_" .. pConfig:GetLeaderTypeName()) then
 					kInstance.Portrait:TrySetIcon("ICON_LEADER_DEFAULT");
 				end
-				kInstance.Portrait:SetHide(false);
-				kInstance.UnknownMark:SetHide(true);
 				kInstance.Button:SetToolTipString(
 					SafeText(pConfig:GetLeaderName()) .. "[NEWLINE]" ..
 					SafeText(pConfig:GetCivilizationDescription()));
 			else
-				-- 未相遇：头像换成问号，不泄露领袖/文明
-				kInstance.Portrait:SetHide(true);
-				kInstance.UnknownMark:SetHide(false);
+				-- 未相遇：显示游戏原本的问号头像，不泄露领袖/文明
+				kInstance.Portrait:TrySetIcon("ICON_LEADER_DEFAULT");
 				kInstance.Button:LocalizeAndSetToolTip("LOC_LEADERINTEL_UNMET_CIV");
 			end
 			kInstance.Button:RegisterCallback(Mouse.eLClick, function()

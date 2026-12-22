@@ -369,14 +369,14 @@ function LeaderIntel_AppendSettleInfo(details, data)
 		table.insert(details, Locale.Lookup("LOC_LEADERINTEL_SETTLE_TERRITORY_OTHER", sCivName));
 	end
 
-	-- 3 格内资源
-	local sNearby = GetNearbyResourceString(pPlot, 3, iLocalPlayer);
+	-- 本格 + 周围 6 格（共 7 格）的资源
+	local sNearby = GetNearbyResourceString(pPlot, 1, iLocalPlayer);
 	if sNearby ~= nil then
 		table.insert(details, Locale.Lookup("LOC_LEADERINTEL_SETTLE_NEARBY", sNearby));
 	end
 
-	-- 3 格内所有地块的产出合计
-	local sArea = GetAreaYieldString(pPlot, 3);
+	-- 本格 + 周围 6 格（共 7 格）的产出合计
+	local sArea = GetAreaYieldString(pPlot, 1);
 	if sArea ~= "" then
 		table.insert(details, Locale.Lookup("LOC_LEADERINTEL_SETTLE_AREA_YIELDS", sArea));
 	end

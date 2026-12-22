@@ -179,10 +179,10 @@
     </Replace>
 
     <Replace Tag="LOC_LEADERINTEL_SETTLE_NEARBY" Language="zh_Hans">
-      <Text>3 格内资源：{1_List}</Text>
+      <Text>本格与周围 6 格资源：{1_List}</Text>
     </Replace>
     <Replace Tag="LOC_LEADERINTEL_SETTLE_NEARBY" Language="en_US">
-      <Text>Resources within 3 tiles: {1_List}</Text>
+      <Text>Resources (this tile + 6 neighbors): {1_List}</Text>
     </Replace>
 
     <Replace Tag="LOC_LEADERINTEL_SETTLE_NEAREST_CITY" Language="zh_Hans">
@@ -193,10 +193,10 @@
     </Replace>
 
     <Replace Tag="LOC_LEADERINTEL_SETTLE_AREA_YIELDS" Language="zh_Hans">
-      <Text>3 格内地块合计：{1_Yields}</Text>
+      <Text>本格与周围 6 格产出合计：{1_Yields}</Text>
     </Replace>
     <Replace Tag="LOC_LEADERINTEL_SETTLE_AREA_YIELDS" Language="en_US">
-      <Text>Total within 3 tiles: {1_Yields}</Text>
+      <Text>Total yields (this tile + 6 neighbors): {1_Yields}</Text>
     </Replace>
 
     <Replace Tag="LOC_LEADERINTEL_SETTLE_VERDICT_OK" Language="zh_Hans">
