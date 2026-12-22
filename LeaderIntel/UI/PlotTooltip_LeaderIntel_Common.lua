@@ -202,6 +202,53 @@ local function GetSelectedSettler()
 end
 
 -- ===========================================================================
+--	开拓者滤镜是否开启（开着滤镜时即使没选中单位也显示评估）
+-- ===========================================================================
+local m_SettlerLensLayer = nil;
+
+local function IsSettlerLensOn()
+	if m_SettlerLensLayer == nil then
+		m_SettlerLensLayer = UILens.CreateLensLayerHash("Hex_Coloring_Water_Availablity");
+	end
+	if m_SettlerLensLayer == nil then
+		return false;
+	end
+	return UILens.IsLayerOn(m_SettlerLensLayer);
+end
+
+-- ===========================================================================
+--	3 格内所有地块的产出合计
+-- ===========================================================================
+local function GetAreaYieldString(pPlot, iRange)
+	local x, y = pPlot:GetX(), pPlot:GetY();
+	local iFood, iProd, iGold, iScience, iCulture, iFaith = 0, 0, 0, 0, 0, 0;
+
+	for dx = -iRange, iRange do
+		for dy = -iRange, iRange do
+			local pOther = Map.GetPlot(x + dx, y + dy);
+			if pOther ~= nil and Map.GetPlotDistance(x, y, pOther:GetX(), pOther:GetY()) <= iRange then
+				iFood		= iFood + GetPlotYield(pOther, "YIELD_FOOD");
+				iProd		= iProd + GetPlotYield(pOther, "YIELD_PRODUCTION");
+				iGold		= iGold + GetPlotYield(pOther, "YIELD_GOLD");
+				iScience	= iScience + GetPlotYield(pOther, "YIELD_SCIENCE");
+				iCulture	= iCulture + GetPlotYield(pOther, "YIELD_CULTURE");
+				iFaith		= iFaith + GetPlotYield(pOther, "YIELD_FAITH");
+			end
+		end
+	end
+
+	local sResult = YieldString("YIELD_FOOD", iFood) .. " " .. YieldString("YIELD_PRODUCTION", iProd);
+	local sOther = YieldString("YIELD_GOLD", iGold)
+		.. YieldString("YIELD_SCIENCE", iScience)
+		.. YieldString("YIELD_CULTURE", iCulture)
+		.. YieldString("YIELD_FAITH", iFaith);
+	if sOther ~= "" then
+		sResult = sResult .. " " .. sOther;
+	end
+	return sResult;
+end
+
+-- ===========================================================================
 --	离最近城市的距离（用于判断是否满足城市最小间距）
 -- ===========================================================================
 local function GetNearestCityDistance(pPlot)
@@ -234,7 +281,7 @@ function LeaderIntel_AppendSettleInfo(details, data)
 		return details;
 	end
 
-	if GetSelectedSettler() == nil then
+	if GetSelectedSettler() == nil and not IsSettlerLensOn() then
 		return details;
 	end
 
@@ -326,6 +373,12 @@ function LeaderIntel_AppendSettleInfo(details, data)
 	local sNearby = GetNearbyResourceString(pPlot, 3, iLocalPlayer);
 	if sNearby ~= nil then
 		table.insert(details, Locale.Lookup("LOC_LEADERINTEL_SETTLE_NEARBY", sNearby));
+	end
+
+	-- 3 格内所有地块的产出合计
+	local sArea = GetAreaYieldString(pPlot, 3);
+	if sArea ~= "" then
+		table.insert(details, Locale.Lookup("LOC_LEADERINTEL_SETTLE_AREA_YIELDS", sArea));
 	end
 
 	-- 离最近城市的距离（城市之间需要保持最小间距）

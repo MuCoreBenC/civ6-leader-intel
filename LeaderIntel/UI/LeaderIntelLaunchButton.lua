@@ -6,10 +6,27 @@
 local m_LaunchInstance = nil;
 
 -- ===========================================================================
+--	按钮是否真的还在（重开一局 / UI 重建后需要重新挂）
+-- ===========================================================================
+local function IsLaunchButtonAlive()
+	if m_LaunchInstance == nil or m_LaunchInstance.LaunchItemButton == nil then
+		return false;
+	end
+	local bOK = pcall(function()
+		m_LaunchInstance.LaunchItemButton:SetHide(false);
+	end);
+	return bOK;
+end
+
+-- ===========================================================================
 function AttachLaunchButton()
+	if IsLaunchButtonAlive() then
+		return;
+	end
+
 	local buttonStack = ContextPtr:LookUpControl("/InGame/LaunchBar/ButtonStack");
 	if buttonStack == nil then
-		return;
+		return;	-- LaunchBar 还没准备好，等下一个时机再试
 	end
 
 	m_LaunchInstance = {};
@@ -49,9 +66,18 @@ function OnLoadGameViewStateDone()
 	AttachLaunchButton();
 end
 
+-- 重开一局时 LoadGameViewStateDone 可能早于 LaunchBar 准备好，
+-- 所以在自己第一个回合开始时再补一次（已挂过则直接返回）。
+function OnPlayerTurnActivated(playerID, isFirstTimeThisTurn)
+	if isFirstTimeThisTurn and playerID == Game.GetLocalPlayer() then
+		AttachLaunchButton();
+	end
+end
+
 -- ===========================================================================
 function LeaderIntelLaunchButton_Initialize()
 	Events.LoadGameViewStateDone.Add(OnLoadGameViewStateDone);
+	Events.PlayerTurnActivated.Add(OnPlayerTurnActivated);
 end
 
 LeaderIntelLaunchButton_Initialize();

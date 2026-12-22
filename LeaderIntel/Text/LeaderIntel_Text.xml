@@ -192,6 +192,13 @@
       <Text>Nearest city: {1_Distance} tiles</Text>
     </Replace>
 
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_AREA_YIELDS" Language="zh_Hans">
+      <Text>3 格内地块合计：{1_Yields}</Text>
+    </Replace>
+    <Replace Tag="LOC_LEADERINTEL_SETTLE_AREA_YIELDS" Language="en_US">
+      <Text>Total within 3 tiles: {1_Yields}</Text>
+    </Replace>
+
     <Replace Tag="LOC_LEADERINTEL_SETTLE_VERDICT_OK" Language="zh_Hans">
       <Text>可以在此建城</Text>
     </Replace>

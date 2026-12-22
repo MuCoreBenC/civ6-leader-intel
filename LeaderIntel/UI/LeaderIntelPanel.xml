@@ -29,6 +29,7 @@
 			<Image ID="SelectRing" Hidden="1" Texture="Controls_CircleBacking68" Size="68,68" Anchor="C,C" Color="255,205,90,255" />
 			<Image Texture="Controls_CircleBacking68" Size="68,68" Anchor="C,C" />
 			<Image ID="Portrait" Anchor="C,C" Size="55,55" Texture="Leaders55" />
+			<Label ID="UnknownMark" Hidden="1" Anchor="C,C" Style="FontFlair24" Color="208,212,217,255" String="?" />
 		</Button>
 	</Instance>
 
@@ -50,11 +51,11 @@
 	<!-- 独特单位 / 建筑：图标 + 名称 + 说明 -->
 	<Instance Name="UniqueEntry">
 		<Stack ID="Root" StackGrowth="Bottom" Padding="2">
-			<Stack ID="NameRow" StackGrowth="Right" Padding="10">
-				<Image ID="Icon" Size="38,38" Texture="Civilopedia_IconSlot50" StretchMode="Uniform" />
-				<Label ID="Name" Style="StrongSmall" WrapWidth="1030" />
-			</Stack>
-			<Label ID="Description" Style="BodyText16" WrapWidth="1100" />
+			<Grid ID="NameRow" Size="1100,38">
+				<Image ID="Icon" Anchor="L,C" Size="38,38" Texture="Civilopedia_IconSlot50" StretchMode="Uniform" />
+				<Label ID="Name" Anchor="L,C" Offset="46,0" WrapWidth="1030" Style="StrongSmall" />
+			</Grid>
+			<Label ID="Description" WrapWidth="1100" Style="BodyText16" />
 		</Stack>
 	</Instance>
 
